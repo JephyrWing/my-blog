@@ -19,6 +19,7 @@ function App() {
     "2025-05-13",
   ]);
   const [likes, setLikes] = useState([0, 0, 0])
+  
 
   return (
     // HTML의 class -> React에선 classname으로 사용
