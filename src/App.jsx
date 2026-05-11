@@ -18,8 +18,39 @@ function App() {
     "2025-05-12",
     "2025-05-13",
   ]);
-  const [likes, setLikes] = useState([0, 0, 0])
-  
+
+  const [likes, setLikes] = useState([0, 0, 0]);
+
+  // 좋아요 클릭시 값 증가 함수
+  // state 변수의 수정은 항상 setter를 통해서 수정해야 한다.
+  // 배열의 일부를 변경할 때는
+  // 1. 배열을 복사한다.
+  // 2. 복사한 배열을 수정한다.
+  // 3. 복사한 배열로 원본을 수정한다.
+  function addLikes() {
+    const upLikes = [...likes];
+    upLikes[0]++;
+    setLikes((upLikes));
+  }
+  function changeTitle() {
+    const newTitles = [...titles];
+    if (newTitles[0] == "남자코트추천") {
+      newTitles[0] = "여자코트추천";
+    } else {
+      newTitles[0] = "남자코트추천";
+    }
+    setTitles((newTitles));
+  }
+
+  function sortTitle() {
+    const newTitles = [...titles];
+    if (newTitles[0] > newTitles[1]) {
+      newTitles.sort((a, b) => a.localeCompare(b));
+    } else {
+      newTitles.sort((a, b) => b.localeCompare(a));
+    }
+    setTitles((titles = newTitles));
+  }
 
   return (
     // HTML의 class -> React에선 classname으로 사용
@@ -29,10 +60,14 @@ function App() {
       {/* 선언된 변수는 중괄호로 볼러온다.*/}
       {/* 인라인 스타일 : 객체타입, CamelCase 사용 */}
       {/* <h4 style={{color:"red", fontSize:"20px"}}>{post}</h4> */}
+      {/* changeTitle : 함수이름 */}
+
+      <button onClick={changeTitle}>코트 종류 바꾸기</button>
+      <button onClick={sortTitle}>정렬 바꾸기</button>
       <div>
         <div className="list">
           <h4>
-            {titles[0]} <span>👍</span> {likes[0]}
+            {titles[0]} <span onClick={addLikes}>👍</span> {likes[0]}
           </h4>
           <p>작성일 : {createDates[0]}</p>
         </div>
